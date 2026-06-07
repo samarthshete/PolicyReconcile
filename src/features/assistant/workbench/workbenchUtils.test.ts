@@ -1,0 +1,215 @@
+import { describe, expect, it } from 'vitest';
+import type { Account } from '../../../entities/account/types';
+import { ensureAccountId, inferAccountNameFromText } from './workbenchMapping';
+import { buildAssistantSystemPrompt, extractJsonString, normalizeAiBill } from './workbenchUtils';
+
+describe('workbenchUtils', () => {
+  it('应能从带解释文本的响应中提取 transactions JSON', () => {
+    const raw = `这是识别结果：\n\n{\n  "transactions": [{"type":"expense","amount":12.3,"date":"2025-01-01","note":"午餐","category":"餐饮","account":"微信","tags":["餐饮"]}]\n}\n\n请核对。`;
+    const jsonText = extractJsonString(raw);
+    const parsed = JSON.parse(jsonText) as unknown;
+    const result = normalizeAiBill(parsed);
+
+    expect(result?.transactions).toHaveLength(1);
+    expect(result?.transactions[0].note).toBe('午餐');
+  });
+
+  it('未来日期的消费应自动归类为预算而非实际支出', () => {
+    const today = new Date();
+    const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 15)
+      .toISOString()
+      .slice(0, 10);
+
+    const result = normalizeAiBill({
+      transactions: [
+        {
+          type: 'expense',
+          amount: '2999',
+          date: nextMonth,
+          note: '下月买手机',
+          category: '购物',
+          account: '',
+          tags: ['计划消费']
+        }
+      ]
+    });
+
+    expect(result?.transactions).toHaveLength(1);
+    expect(result?.transactions[0].type).toBe('budget');
+  });
+  it('应兼容图片 OCR 常见金额与日期格式', () => {
+    const result = normalizeAiBill({
+      transactions: [
+        {
+          type: 'expense',
+          amount: '¥1,299.50',
+          date: '2025年1月2日',
+          note: '酒店',
+          category: '旅行',
+          account: '支付宝',
+          tags: ['出差']
+        }
+      ]
+    });
+
+    expect(result?.transactions[0].amount).toBe(1299.5);
+    expect(result?.transactions[0].date).toBe('2025-01-02');
+  });
+  it('应能在找不到账户时自动创建账户并复用（支付宝示例）', () => {
+    const accounts: Account[] = [{ id: 'acc-cash', name: '现金', type: 'cash' }];
+    let createdCount = 0;
+    const addAccount = (name: string, type?: Account['type']) => {
+      createdCount += 1;
+      accounts.push({ id: `acc-${createdCount}`, name, type: type || 'virtual' });
+      return `acc-${createdCount}`;
+    };
+
+    const id1 = ensureAccountId('支付宝', accounts, addAccount, {
+      source: 'alipay',
+      type: 'expense'
+    });
+    expect(id1).toBe('acc-1');
+    expect(createdCount).toBe(1);
+
+    const id2 = ensureAccountId('支付宝', accounts, addAccount, {
+      source: 'alipay',
+      type: 'expense'
+    });
+    expect(id2).toBe('acc-1');
+    expect(createdCount).toBe(1);
+  });
+  it('应能在银行文本场景提取账户名并自动创建后复用（平安银行示例）', () => {
+    const accounts: Account[] = [{ id: 'acc-cash', name: '现金', type: 'cash' }];
+    let createdCount = 0;
+    const addAccount = (name: string, type?: Account['type']) => {
+      createdCount += 1;
+      accounts.push({ id: `acc-bank-${createdCount}`, name, type: type || 'debit' });
+      return `acc-bank-${createdCount}`;
+    };
+
+    const inferred = inferAccountNameFromText('平安银行入账10000', 'bank', { type: 'income' });
+    expect(inferred).toBe('平安银行');
+
+    const id1 = ensureAccountId(inferred, accounts, addAccount, { source: 'bank', type: 'income' });
+    expect(id1).toBe('acc-bank-1');
+    expect(createdCount).toBe(1);
+
+    const id2 = ensureAccountId('平安银行', accounts, addAccount, {
+      source: 'bank',
+      type: 'income'
+    });
+    expect(id2).toBe('acc-bank-1');
+    expect(createdCount).toBe(1);
+  });
+  it('应支持还款账单字段标准化（贷款截图识别场景）', () => {
+    const result = normalizeAiBill({
+      transactions: [
+        {
+          type: 'repayment',
+          amount: '¥2,345.67',
+          date: '2025/02/03',
+          note: '平安银行房贷月供扣款',
+          category: '还款',
+          account: '平安银行',
+          tags: ['房贷', '月供'],
+          sourceHint: 'bank'
+        }
+      ]
+    });
+
+    expect(result?.transactions).toHaveLength(1);
+    expect(result?.transactions[0].type).toBe('repayment');
+    expect(result?.transactions[0].amount).toBe(2345.67);
+    expect(result?.transactions[0].date).toBe('2025-02-03');
+    expect(result?.transactions[0].sourceHint).toBe('bank');
+  });
+
+  it('分期还款截图应按剩余期数展开多条 repayment', () => {
+    const result = normalizeAiBill({
+      transactions: [
+        {
+          type: 'repayment',
+          amount: '¥2,000.00',
+          perPeriodAmount: '¥1,500.00',
+          remainingPeriods: 3,
+          date: '2025-02-10',
+          note: '招行信用卡分期还款',
+          category: '还款',
+          account: '招商银行',
+          tags: ['信用卡', '分期'],
+          sourceHint: 'bank'
+        }
+      ]
+    });
+
+    expect(result?.transactions).toHaveLength(3);
+    expect(result?.transactions.map((item) => item.amount)).toEqual([1500, 1500, 1500]);
+    expect(result?.transactions.map((item) => item.date)).toEqual([
+      '2025-02-10',
+      '2025-03-10',
+      '2025-04-10'
+    ]);
+    expect(result?.transactions[0].note).toContain('第1/3期');
+  });
+
+  it('应识别美元金额并保留币种信息', () => {
+    const result = normalizeAiBill({
+      transactions: [
+        {
+          type: 'expense',
+          amount: '$20.50',
+          originalAmountText: '$20.50',
+          date: '2025-02-03',
+          note: '咖啡',
+          category: '餐饮',
+          account: '现金',
+          tags: ['出差']
+        }
+      ]
+    });
+
+    expect(result?.transactions).toHaveLength(1);
+    expect(result?.transactions[0].amount).toBe(20.5);
+    expect(result?.transactions[0].currency).toBe('USD');
+    expect(result?.transactions[0].originalAmountText).toBe('$20.50');
+  });
+
+  it('应识别港币金额而不是误判为美元', () => {
+    const result = normalizeAiBill({
+      transactions: [
+        {
+          type: 'expense',
+          amount: 'HK$300',
+          originalAmountText: 'HK$300',
+          date: '2025-02-03',
+          note: '香港打车',
+          category: '交通',
+          account: '现金',
+          tags: ['出行']
+        }
+      ]
+    });
+
+    expect(result?.transactions).toHaveLength(1);
+    expect(result?.transactions[0].amount).toBe(300);
+    expect(result?.transactions[0].currency).toBe('HKD');
+  });
+
+  it('应将语义召回与长期记忆片段注入系统提示词', () => {
+    const prompt = buildAssistantSystemPrompt({
+      basePrompt: 'base prompt',
+      timeContext: 'time context',
+      transactionContext: '{"rows":[]}',
+      repaymentContext: '{"plannedRepayment":[]}',
+      semanticRecallContext: '1. expense coffee',
+      globalMemoryContext: '1. user prefers monthly summaries'
+    });
+
+    expect(prompt).toContain('账本交易数据快照');
+    expect(prompt).toContain('还款管理上下文');
+    expect(prompt).toContain('语义召回片段');
+    expect(prompt).toContain('1. expense coffee');
+    expect(prompt).toContain('长期记忆片段');
+    expect(prompt).toContain('1. user prefers monthly summaries');
+  });
+});

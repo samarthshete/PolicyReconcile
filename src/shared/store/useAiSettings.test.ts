@@ -1,0 +1,93 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { useAiSettings } from './useAiSettings';
+
+const AI_SETTINGS_KEY = 'ledgerflow-ai-settings';
+const AI_SETTINGS_API_KEY_SESSION_KEY = 'ledgerflow-ai-settings-api-key';
+const AI_SETTINGS_API_KEY_LOCAL_KEY = 'ledgerflow-ai-settings-api-key-persistent';
+
+describe('useAiSettings', () => {
+  beforeEach(() => {
+    localStorage.removeItem(AI_SETTINGS_KEY);
+    sessionStorage.removeItem(AI_SETTINGS_API_KEY_SESSION_KEY);
+    localStorage.removeItem(AI_SETTINGS_API_KEY_LOCAL_KEY);
+    useAiSettings.setState({
+      baseUrl: 'https://ai.shuaihong.fun/v1',
+      apiKey: '',
+      model: 'gemini-2.5-flash-lite',
+      embeddingModel: 'jina-embeddings-v3',
+      enableEmbeddingModel: true,
+      rerankModel: 'bge-reranker-v2-m3',
+      enableRerankModel: true,
+      memoryDays: 3,
+      memoryBackend: 'local',
+      bulkRecategorizeConcurrency: 8,
+      showEmbeddingDebug: false,
+      showEmbeddingSummary: true,
+      rememberApiKey: false
+    });
+  });
+
+  it('limits bulk recategorization concurrency into supported range', () => {
+    useAiSettings.getState().setBulkRecategorizeConcurrency(0);
+    expect(useAiSettings.getState().bulkRecategorizeConcurrency).toBe(5);
+
+    useAiSettings.getState().setBulkRecategorizeConcurrency(50);
+    expect(useAiSettings.getState().bulkRecategorizeConcurrency).toBe(30);
+  });
+
+  it('stores API Key in sessionStorage instead of localStorage', () => {
+    useAiSettings.getState().setApiKey('  sk-test-session  ');
+
+    const raw = sessionStorage.getItem(AI_SETTINGS_API_KEY_SESSION_KEY);
+    expect(raw).toBeTruthy();
+    const parsed = JSON.parse(String(raw)) as { value: string; expiresAt: number };
+    expect(parsed.value).toBe('sk-test-session');
+    expect(parsed.expiresAt).toBeGreaterThan(Date.now());
+
+    const persisted = localStorage.getItem(AI_SETTINGS_KEY) || '';
+    expect(persisted).not.toContain('sk-test-session');
+  });
+
+  it('clears session API Key when setApiKey receives empty string', () => {
+    useAiSettings.getState().setApiKey('sk-temp');
+    const raw = sessionStorage.getItem(AI_SETTINGS_API_KEY_SESSION_KEY);
+    expect(raw).toBeTruthy();
+    const parsed = JSON.parse(String(raw)) as { value: string; expiresAt: number };
+    expect(parsed.value).toBe('sk-temp');
+
+    useAiSettings.getState().setApiKey('   ');
+    expect(sessionStorage.getItem(AI_SETTINGS_API_KEY_SESSION_KEY)).toBeNull();
+  });
+  it('expires session API Key after ttl', async () => {
+    const nowSpy = vi.spyOn(Date, 'now').mockReturnValue(1000);
+    useAiSettings.getState().setApiKey('sk-expiring');
+
+    nowSpy.mockReturnValue(1000 + 8 * 24 * 60 * 60 * 1000);
+    await useAiSettings.persist.rehydrate();
+
+    expect(useAiSettings.getState().apiKey).toBe('');
+    expect(sessionStorage.getItem(AI_SETTINGS_API_KEY_SESSION_KEY)).toBeNull();
+    nowSpy.mockRestore();
+  });
+});
+
+
+it('stores API Key in localStorage when rememberApiKey is enabled', () => {
+  useAiSettings.getState().setRememberApiKey(true);
+  useAiSettings.getState().setApiKey('sk-test-persist');
+
+  expect(localStorage.getItem(AI_SETTINGS_API_KEY_LOCAL_KEY)).toBe('sk-test-persist');
+  expect(sessionStorage.getItem(AI_SETTINGS_API_KEY_SESSION_KEY)).toBeNull();
+});
+
+it('moves stored API Key back to sessionStorage when rememberApiKey is disabled', () => {
+  useAiSettings.getState().setRememberApiKey(true);
+  useAiSettings.getState().setApiKey('sk-move-back');
+  useAiSettings.getState().setRememberApiKey(false);
+
+  expect(localStorage.getItem(AI_SETTINGS_API_KEY_LOCAL_KEY)).toBeNull();
+  const raw = sessionStorage.getItem(AI_SETTINGS_API_KEY_SESSION_KEY);
+  expect(raw).toBeTruthy();
+  const parsed = JSON.parse(String(raw)) as { value: string; expiresAt: number };
+  expect(parsed.value).toBe('sk-move-back');
+});

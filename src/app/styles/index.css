@@ -1,0 +1,12 @@
+/* LedgerFlow styles entry
+   Order matters: tokens -> global foundations -> page/domain styles -> animations */
+@import './tokens.css';
+@import './global.css';
+@import './vi-system.css';
+@import './assistant.css';
+@import './pages.css';
+@import './investments.css';
+@import './balance-changes.css';
+@import './recycle-bin.css';
+@import './subscriptions.css';
+@import './ui-animations.css';

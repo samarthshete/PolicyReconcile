@@ -1,0 +1,7 @@
+services:
+  ledgerflow-web:
+    image: 34v0wphix/ledgerflow:latest
+    container_name: ledgerflow-web
+    ports:
+      - "${LEDGERFLOW_PORT:-8080}:80"
+    restart: unless-stopped

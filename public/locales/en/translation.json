@@ -1,0 +1,368 @@
+{
+  "layout": {
+    "brand": "LedgerFlow",
+    "toggleSidebarExpand": "Expand sidebar",
+    "toggleSidebarCollapse": "Collapse sidebar",
+    "assistantTodayAria": "AI assistant daily overview",
+    "assistantTodayTitle": "AI Assistant · Today",
+    "todayIncome": "Today's income",
+    "todayExpense": "Today's expense",
+    "todayNet": "Today's net",
+    "overviewHint": "① AI capture ② Quick add ③ Review task list",
+    "actionAi": "AI bookkeeping",
+    "actionQuickAdd": "Quick add",
+    "actionTaskList": "Open task list",
+    "openDrawer": "Open feature drawer",
+    "userAvatar": "User avatar",
+    "workspaceTitle": "Intelligent bookkeeping workspace",
+    "drawerAria": "Feature drawer",
+    "drawerUser": "LedgerFlow User",
+    "drawerSubtitle": "{{today}} · Keep logging with ease",
+    "closeDrawer": "Close feature drawer",
+    "monthlyBalance": "Balance {{amount}}",
+    "monthlyIncomeExpense": "Income {{income}} · Expense {{expense}}",
+    "tip": "💡 Tip: Let AI capture first, then quick add, and finish in the transaction task list.",
+    "themeMode": "Theme mode"
+  },
+  "nav": {
+    "assistant": "AI Assistant",
+    "incomeExpense": "Income & Expense",
+    "assetsDebt": "Assets & Debt",
+    "toolsInfo": "Tools & Insights",
+    "assistantBookkeeping": "Bookkeeping Assistant",
+    "smartBudget": "Smart Budget",
+    "transactions": "Transactions",
+    "dashboard": "Overview",
+    "categoriesAccounts": "Accounts & Categories",
+    "repayment": "Repayment",
+    "settings": "Settings",
+    "dbSettings": "Backup Settings",
+    "exchange": "Exchange Tool",
+    "finance": "Market Insights",
+    "about": "About",
+    "commonFeatures": "Common Features",
+    "systemFeatures": "System Features"
+  },
+  "settings": {
+    "title": "AI Channel Settings (OpenAI-Compatible)",
+    "back": "← Back",
+    "intro": "The same Base URL + API Key can be reused for chat, embedding, and rerank, making billing retrieval and trend analysis integration consistent.",
+    "baseUrl": "Provider Base URL",
+    "apiKey": "API Key",
+    "show": "👁 Show",
+    "hide": "🙈 Hide",
+    "language": {
+      "label": "Language / 语言",
+      "zh": "Simplified Chinese",
+      "en": "English",
+      "hint": "Takes effect immediately and is saved locally."
+    },
+    "accent": {
+      "label": "Global UI Accent",
+      "hint": "Applies immediately and affects buttons, highlights, and icon emphasis across the app.",
+      "options": {
+        "blue": "Default Blue",
+        "emerald": "Emerald",
+        "violet": "Violet",
+        "rose": "Rose",
+        "amber": "Amber",
+        "aurora": "Aurora Gradient"
+      }
+    },
+    "model": {
+      "defaultLabel": "Default Chat Model",
+      "defaultHint": "Used in AI assistant and trend insights main flows.",
+      "embeddingLabel": "Embedding Model",
+      "embeddingHint": "Used for bill vector retrieval and semantic recall.",
+      "rerankLabel": "Rerank Model",
+      "rerankHint": "Used to rerank retrieval results for better precision.",
+      "refresh": "Refresh Models",
+      "refreshing": "Loading…",
+      "errorMissingBaseUrl": "Please fill in Base URL before fetching model list.",
+      "errorEmptyList": "Model list is empty. Falling back to local presets.",
+      "errorFetchFailed": "Failed to fetch model list"
+    },
+    "embeddingToggle": {
+      "label": "Enable Embedding Model",
+      "hint": "When disabled, embedding-related flows are skipped (and logged in debug logs)."
+    },
+    "rerankToggle": {
+      "label": "Enable Rerank Model",
+      "hint": "When disabled, rerank-related flows are skipped (and logged in debug logs)."
+    },
+    "embeddingSummaryToggle": {
+      "label": "Show semantic recall summary",
+      "hint": "Display recall hit count, top similarity, and average similarity in assistant analysis results."
+    },
+    "embeddingDebugToggle": {
+      "label": "Show semantic recall debug details",
+      "hint": "When enabled, shows recall latency, index size, and hit text for debugging."
+    },
+    "memoryDays": {
+      "label": "Assistant Memory Window (days)",
+      "d1": "1 day",
+      "d2": "2 days",
+      "d3": "3 days"
+    },
+    "memoryBackend": {
+      "label": "Memory Backend",
+      "local": "Local (default)",
+      "redis": "Redis (placeholder, backend pending)"
+    },
+    "bulkConcurrency": {
+      "label": "Bulk AI Recategorization Concurrency",
+      "aria": "Bulk AI Recategorization Concurrency",
+      "hint": "Adjust with slider (5~30). Higher concurrency is faster but more likely to hit model rate limits."
+    },
+    "privacy": {
+      "title": "Data Security & Privacy",
+      "l1": "Local storage: core data like transactions, accounts, and categories are stored in your browser by default and not auto-uploaded.",
+      "l2": "Encrypted transport: use HTTPS for AI requests whenever possible; API key is only used for your configured provider.",
+      "l3": "Minimal context: only necessary context is sent when you trigger AI features, avoiding redundant data exposure.",
+      "l4": "Privacy protection: review and remove sensitive notes before export/sharing."
+    },
+    "toastSaved": "Settings saved automatically",
+    "embeddingChannel": {
+      "title": "Embedding channel (advanced)",
+      "desc": "Optional: configure a dedicated service for embedding / semantic recall.",
+      "enabledLabel": "Enable embedding override",
+      "enabledHint": "When enabled, if any of baseUrl/apiKey/model is provided, the embedding channel config will take precedence.",
+      "modelLabel": "Embedding model (override)",
+      "modelHint": "Leave empty to fall back to the global Embedding model below.",
+      "baseUrlLabel": "Base URL (override)",
+      "baseUrlHint": "Leave empty to fall back to the main Base URL above.",
+      "apiKeyLabel": "API key (override)",
+      "apiKeyHint": "Leave empty to fall back to the main API key above.",
+      "fallbackHint": "Note: if embedding channel is disabled or all override fields are empty, the global defaults are used.",
+      "testButton": "Test embedding config"
+    }
+  },
+  "assistant": {
+    "placeholders": {
+      "needApiKey": "Please configure API Key in Settings first",
+      "assistantHint": "Example: Did I spend too much this month?\nExample: What's my food expense ratio?",
+      "bookkeepingHint": "Example: Lunch 15 yuan today via Alipay (auto category recognition)",
+      "idleBookkeeping": "Waiting for input · {{hint}}",
+      "readyAssistant": "Natural language is supported · Enter to send, Shift+Enter for newline\n{{hint}}",
+      "readyBookkeeping": "Ready to recognize · Enter to send, Shift+Enter for newline",
+      "recognizing": "Model is recognizing, please wait…",
+      "preview": "Recognition complete. You can refine details or save directly.",
+      "saving": "Saving bill, please wait…",
+      "saved": "Saved successfully. You can continue with the next one.",
+      "error": "Recognition failed. Please revise and retry."
+    },
+    "ui": {
+      "bookkeepingMode": "AI Bookkeeping",
+      "bookkeepingAssistant": "AI Bookkeeping Assistant",
+      "assistantMode": "AI Assistant",
+      "creditMode": "AI Credit Manager",
+      "qaAssistant": "AI Q&A Assistant",
+      "selectModel": "Select model",
+      "loadingModels": "Loading...",
+      "refreshModels": "Refresh model list",
+      "emptyModels": "No models yet, please fetch first",
+      "quickAdd": "Quick add",
+      "clearContext": "Clear context",
+      "defaultProvider": "Default provider endpoint",
+      "needApiKeyTitle": "Please configure API Key first",
+      "needApiKeyDesc": "No valid key detected. Assistant cannot call model right now.",
+      "goSettings": "Go to Settings"
+    }
+  },
+  "about": {
+    "title": "About LedgerFlow",
+    "version": {
+      "title": "Version",
+      "current": "Current Version",
+      "viewReleases": "View Releases"
+    },
+    "update": {
+      "check": "Check Updates",
+      "checking": "Checking updates…",
+      "checkingBtn": "Checking…",
+      "httpError": "Check failed (HTTP {{status}})",
+      "noVersion": "Latest version number not found",
+      "latest": "You are on the latest version (v{{version}})",
+      "available": "New version {{version}} is available. Visit release page for details.",
+      "failed": "Failed to check updates. Please try again later.",
+      "goLatest": "Open latest release page ({{version}})"
+    },
+    "home": {
+      "title": "Project Home"
+    },
+    "why": {
+      "title": "Why We Built This",
+      "p1": "LedgerFlow keeps bookkeeping light: capture quickly, see trends clearly, and keep actionable suggestions close.",
+      "p2": "Input stays simple, analysis stays clear, and advice stays actionable."
+    },
+    "principles": {
+      "title": "Product Principles",
+      "l1": "Every transaction should be captured quickly.",
+      "l2": "Every review should reveal trend and cause.",
+      "l3": "Every suggestion should be actionable."
+    },
+    "value": {
+      "title": "What You Get",
+      "l1": "Create draft bills from text or screenshots.",
+      "l2": "Ask and review around historical transactions.",
+      "l3": "Move from details to trends in one flow."
+    },
+    "privacy": {
+      "title": "Privacy & Security Strategy",
+      "l1": "Ledger data stays in browser storage by default.",
+      "l2": "Use HTTPS when connecting AI services.",
+      "l3": "Only send needed context when you invoke AI.",
+      "l4": "Clean sensitive notes before export."
+    }
+  },
+  "dashboard": {
+    "greeting": {
+      "night": "Late night, take a rest",
+      "morning": "Good morning",
+      "forenoon": "Good forenoon",
+      "noon": "Good noon",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "tips": {
+      "1": "You can paste bill screenshots in the assistant, and AI will extract bookkeeping data automatically",
+      "2": "Drag images into the assistant for faster expense recognition",
+      "3": "You can configure AI provider and API Key in Settings",
+      "4": "All data is stored locally in your browser, and your privacy stays under your control",
+      "5": "CSV export is supported for spreadsheet analysis",
+      "6": "Try dark mode from the theme switcher at the bottom of the sidebar"
+    },
+    "ui": {
+      "currentVersion": "Current version",
+      "welcome": "LedgerFlow",
+      "welcomeSubtitle": "See where today’s money went, what’s left, and where you can save a little.",
+      "gettingStartedTitle": "Getting started in 3 steps",
+      "gettingStartedSubtitle": "Finish the flow first, then trend insights become more accurate",
+      "step1": "① Add entries: record income/expense to build baseline data.",
+      "step2": "② Set budgets: set limits for frequent categories and catch overspending early.",
+      "step3": "③ Review insights: identify causes of fluctuation in trends and analysis.",
+      "addEntry": "Add entry",
+      "openBudget": "Open budget",
+      "viewAnalysis": "View analysis",
+      "shortcutsPrefix": "Keyboard shortcuts",
+      "shortcutAdd": "Add entry",
+      "shortcutBudget": "Open budget",
+      "shortcutSearch": "Quick search",
+      "corePanel": "Today’s Money Board",
+      "moduleCustomize": "Dashboard Cards",
+      "moduleCustomizeHint": "Arrange it your way",
+      "emptyTitle": "No transaction records yet",
+      "emptyDesc": "Start your first entry, or let AI assistant recognize your bill.",
+      "findAssistant": "Open AI Assistant",
+      "quickAdd": "Quick add",
+      "thisMonthTrend": "Money Flow",
+      "futureTrend": "Next Month Preview"
+    }
+  },
+  "transactions": {
+    "quickAdd": {
+      "error": {
+        "selectCategory": "Please select a category.",
+        "selectAccount": "Please select an account.",
+        "invalidAmount": "Please enter a valid amount (> 0)."
+      },
+      "defaultNote": "Quick entry",
+      "saved": "Saved"
+    },
+    "bulk": {
+      "selected": "{{count}} selected",
+      "category": "Category",
+      "selectCategory": "Select category",
+      "aiRecategorize": "🤖 AI recategorize",
+      "stopAiRecategorize": "⏹ Stop AI recategorization",
+      "account": "Account",
+      "selectAccount": "Select account",
+      "template": "Print template",
+      "templateFull": "Full",
+      "templateSummary": "Summary",
+      "fields": "Print fields",
+      "fieldsCustom": "Custom",
+      "fieldsFull": "All fields",
+      "fieldsCompact": "Compact",
+      "fieldAccount": "Account",
+      "fieldNote": "Note",
+      "fieldOrderNo": "Order No.",
+      "fieldTags": "Tags",
+      "printA4": "Print A4",
+      "exportPdf": "📄 Export PDF",
+      "exportingPdf": "⏳ Exporting PDF…",
+      "delete": "Delete selected",
+      "clearSelection": "Clear selection"
+    },
+    "ui": {
+      "billFilterState": "Current bill filter state",
+      "billPeriod": "Bill period",
+      "filteredCount": "Filtered",
+      "items": "items",
+      "totalCount": "Total",
+      "aiRecategorize": "AI recategorization",
+      "processed": "Processed",
+      "modelCount": "Model",
+      "fallbackCount": "Fallback",
+      "cancelled": "Cancelled",
+      "aiProgress": "AI recategorization progress",
+      "importResult": "Import result",
+      "copyReport": "Copy report",
+      "gotIt": "Got it",
+      "importBillFile": "Import bill file",
+      "resizePanels": "Resize bill list and chart panel",
+      "currentBillChartView": "Current bill chart view",
+      "currentBillView": "Current bill view",
+      "currentBillOverview": "Current bill overview",
+      "periodIncome": "Period income",
+      "periodExpense": "Period expense",
+      "periodNet": "Period net",
+      "transactionCount": "Transactions",
+      "addTransaction": "Add transaction",
+      "importBill": "Import bill",
+      "clearFilters": "Clear filters",
+      "maxExpense": "Max expense",
+      "noExpenseData": "No identifiable expense records"
+    }
+  },
+  "finance": {
+    "ui": {
+      "justNow": "Just now",
+      "rssParseFailed": "Failed to parse RSS",
+      "unnamedNews": "Untitled news",
+      "noReadableContent": "No readable content found in subscriptions. Showing cached news.",
+      "rssUnavailable": "RSS sources are temporarily unavailable. Showing cached news.",
+      "addFeedFailed": "Failed to add RSS feed.",
+      "title": "Finance News",
+      "subtitle": "Subscribe to RSS feeds and read updates from your preferred financial sources.",
+      "rssManage": "RSS Subscription Management",
+      "feedTitlePlaceholder": "Subscription name (optional)",
+      "add": "Add",
+      "disable": "Disable",
+      "enable": "Enable",
+      "delete": "Delete",
+      "rssStatusIdle": "Pending",
+      "rssStatusLoading": "Checking",
+      "rssStatusSuccess": "Connected",
+      "rssStatusSuccessDetail": "Loaded {{count}} items.",
+      "rssStatusEmpty": "No content",
+      "rssStatusEmptyDetail": "This source is reachable, but no articles were found.",
+      "rssStatusError": "Failed",
+      "rssStatusErrorDetail": "This source could not be fetched this time.",
+      "rssStatusDisabled": "Disabled",
+      "loading": "Loading RSS news...",
+      "noCachedNews": "No cached RSS news to display. Please check subscriptions and retry.",
+      "readerTitle": "RSS Reader",
+      "noSummary": "This feed does not provide a summary. Open the original article below.",
+      "openOriginal": "Open original",
+      "dailyIdeaTitle": "Daily Finance Tip"
+    },
+    "ideas": {
+      "1": "📌 Do a fixed 10-minute weekly review: what are the top 3 financial events this week?",
+      "2": "📈 Build a rate-watch list: LPR, 10Y treasury, and DXY to form your own macro intuition.",
+      "3": "💡 Tag large expenses (education/health/travel) while bookkeeping for easier month-end optimization.",
+      "4": "🧠 Avoid emotional trading: write your reason first, then decide whether to execute.",
+      "5": "🛟 Keep 3–6 months of emergency cash before taking investment risk."
+    }
+  }
+}

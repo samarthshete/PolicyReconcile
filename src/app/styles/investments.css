@@ -1,0 +1,2324 @@
+.content-investments {
+  --investments-content-block-padding: 0px;
+  padding: 0;
+}
+
+.investments-page {
+  display: block;
+  height: calc(100vh - var(--topbar-height, 56px) - var(--investments-content-block-padding, 48px));
+  height: calc(
+    100dvh - var(--topbar-height, 56px) - var(--investments-content-block-padding, 48px)
+  );
+  min-height: 0;
+  overflow: hidden;
+}
+
+.investments-page > .panel,
+.investments-page .panel {
+  margin-bottom: 0;
+}
+
+.investments-page .investments-watchlist-panel,
+.investments-page .investments-hero,
+.investments-page .investments-overview-card,
+.investments-page .investments-panel {
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.investments-hero {
+  display: grid;
+  gap: 0;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--color-primary-bg) 78%, transparent),
+      transparent 36%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-elevated) 94%, var(--color-primary-bg)) 0%,
+      color-mix(in srgb, var(--color-bg-elevated) 88%, var(--color-bg-subtle)) 100%
+    );
+}
+
+.investments-kicker {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary-bg) 82%, var(--color-bg-elevated));
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.investments-fold-head .investments-kicker {
+  margin-bottom: 6px;
+}
+
+.investments-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.investments-summary-pill {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border-light);
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-bg-subtle));
+}
+
+.investments-summary-pill span {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.investments-summary-pill strong {
+  font-size: 16px;
+}
+
+.investments-summary-pill strong,
+.investments-flat-metric strong,
+.investments-flat-mini-grid strong,
+.investments-card-grid strong,
+.investments-goal-progress strong,
+.investments-watch-card-fund-grid strong,
+.investments-history-date,
+.investments-history-amount,
+.investments-history-delta,
+.investments-history-profit,
+.investments-flow-summary-card strong,
+.investments-money {
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.investments-summary-pill.is-positive strong {
+  color: var(--color-success);
+}
+
+.investments-summary-pill.is-negative strong {
+  color: var(--color-danger);
+}
+
+.investments-ai-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.34fr);
+  gap: 12px;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+}
+
+.investments-ai-grid.is-support-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.investments-ai-grid.is-support-collapsed .investments-ai-panel {
+  grid-column: 1 / -1;
+}
+
+.investments-ai-grid.is-support-collapsed .investments-support-column {
+  display: none;
+}
+
+.investments-ai-panel,
+.investments-watchlist-panel {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  align-content: start;
+}
+
+.investments-ai-panel {
+  grid-column: 1;
+  position: relative;
+  top: auto;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  align-content: stretch;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  overflow-anchor: none;
+}
+
+.investments-ai-panel:hover,
+.investments-ai-panel:focus-within {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.investments-support-column {
+  grid-column: 2;
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  align-content: start;
+  overflow: hidden auto;
+  padding: 0 10px 10px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-bg-elevated) 98%, var(--color-primary-bg)) 0%,
+    color-mix(in srgb, var(--color-bg-elevated) 94%, var(--color-bg-subtle)) 100%
+  );
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+  scrollbar-width: none;
+}
+
+.investments-support-column::-webkit-scrollbar {
+  display: none;
+}
+
+.investments-support-column > .panel,
+.investments-support-column .investments-overview-card,
+.investments-support-column .investments-panel {
+  padding: 13px 4px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-light) 82%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.investments-support-column > .panel:last-child,
+.investments-support-column .investments-overview-card:last-child,
+.investments-support-column .investments-panel:last-child {
+  border-bottom: 0;
+}
+
+.investments-support-column > .panel:hover,
+.investments-support-column > .panel:focus-within,
+.investments-support-column .investments-overview-card:hover,
+.investments-support-column .investments-overview-card:focus-within,
+.investments-support-column .investments-panel:hover,
+.investments-support-column .investments-panel:focus-within {
+  transform: none;
+  box-shadow: none;
+}
+
+.investments-support-sticky-title {
+  position: sticky;
+  top: -10px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 -10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border-light);
+  border-radius: 22px 22px 0 0;
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-primary-bg));
+  backdrop-filter: blur(14px);
+}
+
+.investments-support-sticky-title span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.investments-support-sticky-title strong {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: 16px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.investments-watchlist-panel {
+  display: grid;
+  gap: 8px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+.investments-flat-section {
+  display: grid;
+  gap: 12px;
+}
+
+.investments-flat-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.investments-flat-head h3 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.investments-flat-head p {
+  margin: 3px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.investments-flat-head .badge {
+  flex: 0 0 auto;
+  min-height: 24px;
+  font-size: 12px;
+}
+
+.investments-flat-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.investments-flat-metric {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--color-border-light) 82%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 86%, var(--color-bg-subtle));
+}
+
+.investments-flat-metric span,
+.investments-flat-mini-grid em {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.investments-flat-metric strong {
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.investments-flat-metric.is-positive strong {
+  color: var(--color-success);
+}
+
+.investments-flat-metric.is-negative strong {
+  color: var(--color-danger);
+}
+
+.investments-flat-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.investments-flat-mini-grid span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-bg-subtle) 72%, transparent);
+}
+
+.investments-flat-mini-grid strong {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.investments-flat-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.investments-flat-actions button,
+.investments-watchlist-actions button {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.investments-flat-body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.investments-ai-panel-head {
+  grid-row: 1;
+  align-items: start;
+}
+
+.investments-ai-title-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.investments-ai-kicker {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 24px;
+  align-items: center;
+  padding: 0 10px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary-bg) 84%, var(--color-bg-elevated));
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.investments-ai-model-selector {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.investments-ai-model-selector .chat-model-dropdown {
+  left: 0;
+  right: auto;
+}
+
+.investments-ai-model-trigger {
+  max-width: min(360px, 100%);
+  border-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-border-light));
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-primary-bg));
+}
+
+.investments-ai-model-dropdown {
+  min-width: min(320px, calc(100vw - 48px));
+}
+
+.investments-ai-head-actions {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.investments-support-toggle {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  border-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-border-light));
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, var(--color-primary-bg));
+  color: var(--color-primary);
+}
+
+.investments-support-toggle img {
+  width: 16px;
+  height: 16px;
+}
+
+.investments-ai-error {
+  grid-row: 2;
+  margin: 0;
+}
+
+.investments-ai-settings-link {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.investments-ai-settings-link:hover,
+.investments-ai-settings-link:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+.investments-ai-settings-link strong {
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.investments-ai-suggestion-row > div::-webkit-scrollbar,
+.investments-ai-thumb-list::-webkit-scrollbar {
+  display: none;
+}
+
+.investments-ai-thread {
+  grid-row: 3;
+  display: grid;
+  align-content: start;
+  gap: 0;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--color-primary) 42%, transparent) transparent;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.investments-ai-thread.is-empty {
+  align-content: center;
+  justify-items: center;
+  padding: 8px 4px 12px;
+}
+
+.investments-ai-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 360px);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.investments-ai-empty img {
+  width: min(78%, 240px);
+  max-height: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 28px color-mix(in srgb, var(--color-primary) 14%, transparent));
+}
+
+.investments-ai-empty strong {
+  color: var(--color-text-primary);
+  font-size: 16px;
+}
+
+.investments-ai-empty p {
+  max-width: 24em;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.investments-ai-thread::-webkit-scrollbar,
+.investments-support-column::-webkit-scrollbar,
+.investments-watchlist-panel::-webkit-scrollbar,
+.investments-ai-streaming::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.investments-ai-thread::-webkit-scrollbar-track,
+.investments-support-column::-webkit-scrollbar-track,
+.investments-watchlist-panel::-webkit-scrollbar-track,
+.investments-ai-streaming::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.investments-ai-thread::-webkit-scrollbar-thumb,
+.investments-support-column::-webkit-scrollbar-thumb,
+.investments-watchlist-panel::-webkit-scrollbar-thumb,
+.investments-ai-streaming::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 48%, var(--color-bg-elevated)),
+      color-mix(in srgb, var(--color-accent) 38%, var(--color-bg-elevated))
+    )
+    border-box;
+  background-clip: content-box;
+}
+
+.investments-ai-thread::-webkit-scrollbar-thumb:hover,
+.investments-support-column::-webkit-scrollbar-thumb:hover,
+.investments-watchlist-panel::-webkit-scrollbar-thumb:hover,
+.investments-ai-streaming::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 62%, var(--color-bg-elevated)),
+      color-mix(in srgb, var(--color-accent) 48%, var(--color-bg-elevated))
+    )
+    border-box;
+  background-clip: content-box;
+}
+
+.investments-watchlist-empty,
+.investments-watchlist-highlight {
+  display: grid;
+  gap: 6px;
+  max-height: 120px;
+  overflow: hidden;
+  padding: 10px 12px;
+  border: 1px dashed color-mix(in srgb, var(--color-border-light) 88%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-subtle) 70%, transparent);
+}
+
+.investments-watchlist-empty strong,
+.investments-watchlist-empty p,
+.investments-watchlist-highlight strong,
+.investments-watchlist-highlight p {
+  margin: 0;
+}
+
+.investments-watchlist-empty p,
+.investments-watchlist-highlight p {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.investments-ai-message {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-border-light) 82%, transparent);
+}
+
+.investments-ai-message:first-of-type {
+  border-top: 0;
+}
+
+.investments-ai-message.is-user {
+  justify-content: flex-end;
+}
+
+.investments-ai-message-avatar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-border-light) 86%, transparent);
+  background: color-mix(in srgb, var(--color-bg-elevated) 92%, var(--color-primary-bg));
+  box-shadow: var(--shadow-xs);
+}
+
+.investments-ai-message-avatar img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.investments-ai-message.is-user .investments-ai-message-avatar {
+  background: color-mix(in srgb, var(--color-primary-bg) 88%, var(--color-bg-elevated));
+  border-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.investments-ai-bubble {
+  flex: 1 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.investments-ai-message.is-user .investments-ai-bubble {
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: min(72%, calc(100% - 44px));
+  margin-left: auto;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-border-light));
+  border-radius: 16px 6px 16px 16px;
+  background: color-mix(in srgb, var(--color-primary-bg) 74%, var(--color-bg-elevated));
+  box-shadow: var(--shadow-xs);
+  overflow-wrap: anywhere;
+}
+
+.investments-ai-message-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-ai-message-head strong {
+  color: var(--color-text);
+}
+
+.investments-ai-attachment-note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-ai-message-attachments {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.investments-ai-message-attachments a {
+  display: inline-flex;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--vi-compact-radius);
+  background: var(--vi-surface-bg-muted);
+}
+
+.investments-ai-message-attachments img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.investments-ai-message-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+  flex-wrap: wrap;
+  width: fit-content;
+}
+
+.investments-ai-message.is-user .investments-ai-message-actions {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.investments-ai-streaming {
+  gap: 8px;
+  align-items: center;
+}
+
+.investments-analysis-card {
+  display: grid;
+  gap: 8px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-border-light));
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-bg) 74%, var(--color-bg-elevated)) 0%,
+    color-mix(in srgb, var(--color-warning) 7%, var(--color-bg-elevated)) 100%
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 42%, transparent);
+}
+
+.investments-analysis-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: start;
+}
+
+.investments-analysis-card-head strong,
+.investments-analysis-card-head span,
+.investments-analysis-summary {
+  margin: 0;
+}
+
+.investments-analysis-card-head span {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-analysis-risk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--color-bg-elevated) 88%, var(--color-border-light));
+  color: var(--color-text-secondary);
+}
+
+.investments-analysis-risk.is-low {
+  color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success-bg) 78%, var(--color-bg-elevated));
+}
+
+.investments-analysis-risk.is-medium {
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary-bg) 84%, var(--color-bg-elevated));
+}
+
+.investments-analysis-risk.is-high {
+  color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger-bg) 82%, var(--color-bg-elevated));
+}
+
+.investments-analysis-summary {
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.investments-analysis-list {
+  display: grid;
+  gap: 4px;
+}
+
+.investments-analysis-list h4,
+.investments-analysis-list ul {
+  margin: 0;
+}
+
+.investments-analysis-list h4 {
+  font-size: 13px;
+}
+
+.investments-analysis-list ul {
+  padding-left: 18px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.investments-analysis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.investments-ai-bubble .chat-msg-content-rich {
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-border-light) 72%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 72%, var(--color-bg-subtle));
+  line-height: 1.62;
+}
+
+.investments-ai-message.is-user .chat-msg-content-rich {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.investments-ai-bubble .chat-md-paragraph,
+.investments-ai-bubble .chat-msg-content p {
+  line-height: 1.62;
+}
+
+.investments-analysis-actions span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-analysis-watch-btn.is-active {
+  background: color-mix(in srgb, var(--color-primary-bg) 84%, var(--color-bg-elevated));
+  color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+.investments-ai-image-strip {
+  grid-row: 4;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+  padding: 10px;
+  border-radius: 13px;
+  border: 1px solid var(--color-border-light);
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-bg-subtle));
+}
+
+.investments-ai-thumb-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.investments-ai-thumb-item {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.investments-ai-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-light);
+}
+
+.investments-ai-thumb-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-bg-elevated) 70%, transparent);
+  background: color-mix(in srgb, var(--color-bg-elevated) 88%, transparent);
+  padding: 0;
+}
+
+.investments-ai-composer {
+  grid-row: 5;
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  padding: 0;
+  overflow-anchor: none;
+}
+
+.investments-ai-input-main {
+  width: 100%;
+  max-width: none;
+  border-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-border-light));
+  background: color-mix(in srgb, var(--vi-surface-bg-muted) 92%, var(--color-primary-bg));
+}
+
+.investments-ai-textarea {
+  min-height: 42px;
+  max-height: 112px;
+}
+
+.investments-ai-input-toolbar {
+  gap: 8px;
+}
+
+.investments-ai-suggestion-row {
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.investments-ai-suggestion-list {
+  display: flex;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.investments-ai-suggestion-row button {
+  flex: 0 0 auto;
+  min-height: 30px;
+  border-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-border-light));
+  background: color-mix(in srgb, var(--vi-surface-bg) 90%, var(--color-primary-bg));
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-ai-suggestion-row button:hover:not(:disabled),
+.investments-ai-suggestion-row button:focus-visible {
+  color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 38%, var(--color-border-light));
+  background: color-mix(in srgb, var(--color-primary-bg) 78%, var(--color-bg-elevated));
+}
+
+.investments-ai-upload-btn {
+  border-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, transparent);
+}
+
+.investments-ai-web-btn,
+.investments-ai-suggestions-toggle {
+  border-color: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, transparent);
+}
+
+.investments-ai-web-btn.is-active {
+  border-color: color-mix(in srgb, var(--color-primary) 34%, var(--color-border-light));
+  background: color-mix(in srgb, var(--color-primary-bg) 78%, var(--color-bg-elevated));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-bg) 72%, transparent);
+}
+
+.investments-ai-submit-btn {
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.investments-ai-submit-btn.is-stop {
+  background: color-mix(in srgb, var(--color-danger-bg) 84%, var(--color-bg-elevated));
+  color: var(--color-danger);
+  border-color: color-mix(in srgb, var(--color-danger) 18%, var(--color-border-light));
+}
+
+.chat-send-stop-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.investments-watchlist-list {
+  display: grid;
+  gap: 8px;
+}
+
+.investments-watchlist-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.investments-watchlist-head {
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.investments-watchlist-head h3,
+.investments-watchlist-head p {
+  margin: 0;
+}
+
+.investments-watchlist-head p {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.investments-watchlist-review-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.investments-watchlist-review-btn img {
+  width: 14px;
+  height: 14px;
+}
+
+.investments-watchlist-review-error {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 18%, transparent);
+  background: color-mix(in srgb, var(--color-danger-bg) 72%, var(--color-bg-elevated));
+  color: var(--color-danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.investments-watch-card {
+  display: grid;
+  gap: 9px;
+  max-height: none;
+  overflow: visible;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-border-light) 86%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 80%, var(--color-bg-subtle));
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.investments-watch-card:hover,
+.investments-watch-card:focus-visible,
+.investments-watch-card.is-expanded {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border-light));
+}
+
+.investments-watch-card.is-expanded {
+  max-height: none;
+  overflow: visible;
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, var(--color-primary-bg));
+}
+
+.investments-watch-card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+  outline-offset: 2px;
+}
+
+.investments-watch-card:hover {
+  transform: none;
+}
+
+.investments-watch-context-menu {
+  position: fixed;
+  z-index: 80;
+  width: min(220px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 98%, white);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.investments-watch-context-menu button {
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  text-align: left;
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.investments-watch-context-menu button:hover,
+.investments-watch-context-menu button:focus-visible {
+  background: color-mix(in srgb, var(--color-primary-bg) 78%, transparent);
+}
+
+.investments-watch-context-menu strong,
+.investments-watch-context-menu span {
+  margin: 0;
+}
+
+.investments-watch-context-menu span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.investments-watch-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: start;
+}
+
+.investments-watch-card-head > div:first-child {
+  min-width: 0;
+}
+
+.investments-watch-card-head strong {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: 15px;
+  line-height: 1.38;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.investments-watch-card-head strong,
+.investments-watch-card-head p,
+.investments-watch-card-summary,
+.investments-watch-card-brief strong,
+.investments-watch-card-details p,
+.investments-watch-card-empty-detail {
+  margin: 0;
+}
+
+.investments-watch-card-head p,
+.investments-watch-card-summary,
+.investments-watch-card-meta {
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.investments-watch-card-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.investments-watch-card-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.investments-watch-card-remove {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.investments-watch-card-brief {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.investments-watch-card-brief strong {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.investments-watch-card-brief .badge {
+  flex: 0 0 auto;
+}
+
+.investments-watch-card-advice {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+  background: color-mix(in srgb, var(--color-primary-bg) 72%, var(--color-bg-elevated));
+}
+
+.investments-watch-card-advice span,
+.investments-watch-card-insights span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.investments-watch-card-advice strong {
+  line-height: 1.5;
+}
+
+.investments-watch-card-fund-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.investments-watch-card-fund-grid span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-border-light) 72%, transparent);
+  background: color-mix(in srgb, var(--color-bg-subtle) 76%, transparent);
+}
+
+.investments-watch-card-fund-grid em {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.investments-watch-card-fund-grid strong {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.investments-watch-card.is-expanded .investments-watch-card-fund-grid span:first-child,
+.investments-watch-card.is-expanded .investments-watch-card-fund-grid span:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.investments-watch-card-ai-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.investments-watch-card-ai-actions button {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-border-light));
+  background: color-mix(in srgb, var(--color-primary-bg) 72%, var(--color-bg-elevated));
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.investments-watch-card-ai-actions button:hover:not(:disabled),
+.investments-watch-card-ai-actions button:focus-visible {
+  border-color: color-mix(in srgb, var(--color-primary) 36%, var(--color-border-light));
+  background: color-mix(in srgb, var(--color-primary-bg) 88%, var(--color-bg-elevated));
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.investments-watch-card-insights {
+  display: grid;
+  gap: 8px;
+}
+
+.investments-watch-card-insights div {
+  display: grid;
+  gap: 2px;
+}
+
+.investments-watch-card-insights p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.investments-watch-card-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.investments-watch-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.investments-watch-card-details {
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border-light);
+}
+
+.investments-watch-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.investments-watch-detail-grid section {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-bg-subtle) 70%, transparent);
+}
+
+.investments-watch-detail-grid span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.investments-watch-detail-grid p,
+.investments-watch-card-empty-detail {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.investments-flow-page {
+  display: grid;
+  gap: 12px;
+}
+
+.investments-flow-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.investments-flow-hero-copy {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.investments-flow-hero-copy h2 {
+  margin: 0;
+}
+
+.investments-flow-hero-copy p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.investments-flow-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.investments-flow-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+}
+
+.investments-flow-summary-card {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-bg-subtle));
+}
+
+.investments-flow-summary-card span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-flow-summary-card strong {
+  font-size: 16px;
+}
+
+.investments-flow-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.investments-flow-card {
+  display: grid;
+  gap: 12px;
+}
+
+.investments-flow-watch-list,
+.investments-flow-ai-list {
+  display: grid;
+  gap: 12px;
+}
+
+.investments-flow-watch-card {
+  max-height: none;
+  overflow: visible;
+  cursor: default;
+}
+
+.investments-flow-watch-card:hover {
+  transform: none;
+}
+
+.investments-flow-detail-toggle {
+  display: grid;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border-light);
+}
+
+.investments-flow-detail-toggle summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.investments-flow-detail-toggle summary::-webkit-details-marker {
+  display: none;
+}
+
+.investments-flow-detail-toggle summary span {
+  font-weight: 700;
+}
+
+.investments-flow-detail-toggle summary small {
+  color: var(--color-text-secondary);
+}
+
+.investments-flow-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.investments-flow-detail-item {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-bg-subtle) 70%, transparent);
+}
+
+.investments-flow-detail-item span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.investments-flow-detail-item p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.investments-flow-empty {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px dashed var(--color-border-light);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, var(--color-bg-subtle));
+}
+
+.investments-flow-empty strong,
+.investments-flow-empty p {
+  margin: 0;
+}
+
+.investments-flow-empty p {
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.investments-overview-grid,
+.investments-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.investments-main-grid {
+  grid-template-columns: 1fr;
+}
+
+.investments-overview-card,
+.investments-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+}
+
+.investments-section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.investments-section-head h3,
+.investments-list-head h4 {
+  margin: 0;
+}
+
+.investments-section-head p,
+.investments-list-head span {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-fold-card {
+  align-self: start;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.investments-fold-card.is-open {
+  border-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-border-light));
+  transform: translateY(2px);
+}
+
+.investments-fold-head {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.investments-fold-head > span:first-child {
+  min-width: 0;
+}
+
+.investments-fold-head p {
+  max-width: 38rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.investments-fold-side {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.investments-fold-side img {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-light);
+  object-fit: contain;
+  opacity: 0.82;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease,
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.investments-fold-card.is-open .investments-fold-side img {
+  background: var(--color-primary-bg);
+  border-color: color-mix(in srgb, var(--color-primary) 24%, var(--color-border-light));
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+.investments-fold-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition:
+    max-height 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 220ms ease,
+    margin-top 220ms ease,
+    transform 260ms ease,
+    gap 220ms ease,
+    visibility 0s linear 360ms;
+}
+
+.investments-fold-card.is-open .investments-fold-body {
+  max-height: 2400px;
+  gap: 14px;
+  margin-top: 14px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    max-height 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 220ms ease,
+    margin-top 220ms ease,
+    transform 260ms ease,
+    gap 220ms ease,
+    visibility 0s;
+}
+
+.investments-allocation-list,
+.investments-alert-list,
+.investments-actions-list,
+.investments-card-list {
+  display: grid;
+  gap: 10px;
+}
+
+.investments-allocation-row,
+.investments-action-button,
+.investments-card {
+  border: 1px solid var(--color-border-light);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-bg-subtle));
+}
+
+.investments-allocation-row {
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.investments-allocation-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.investments-allocation-copy span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-allocation-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-border-light) 70%, var(--color-bg-elevated));
+  overflow: hidden;
+}
+
+.investments-allocation-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    color-mix(in srgb, var(--color-primary) 68%, #82d3ff)
+  );
+}
+
+.investments-meta-grid,
+.investments-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.investments-meta-grid div,
+.investments-card-grid span {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, var(--color-primary-bg));
+}
+
+.investments-meta-grid span,
+.investments-card-grid em {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.investments-card-grid strong.positive {
+  color: var(--color-success);
+}
+
+.investments-card-grid strong.negative {
+  color: var(--color-danger);
+}
+
+.investments-history-head {
+  align-items: end;
+}
+
+.investments-history-head > div {
+  display: grid;
+  gap: 4px;
+}
+
+.investments-history-empty {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border: 1px dashed var(--color-border-light);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, var(--color-bg-subtle));
+}
+
+.investments-history-empty strong,
+.investments-history-empty span {
+  margin: 0;
+}
+
+.investments-history-empty span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-history-table {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 98%, var(--color-bg-subtle));
+}
+
+.investments-history-row {
+  display: grid;
+  grid-template-columns:
+    minmax(104px, 0.8fr) minmax(180px, 1.45fr) minmax(130px, 1fr) minmax(108px, 0.8fr)
+    minmax(108px, 0.8fr);
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 12px 14px;
+  border-top: 1px solid color-mix(in srgb, var(--color-border-light) 78%, transparent);
+}
+
+.investments-history-row:first-child {
+  border-top: 0;
+}
+
+.investments-history-row.is-head {
+  min-height: 36px;
+  padding-block: 8px;
+  background: color-mix(in srgb, var(--color-bg-subtle) 74%, var(--color-bg-elevated));
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.investments-history-row:not(.is-head):hover {
+  background: color-mix(in srgb, var(--color-primary-bg) 36%, transparent);
+}
+
+.investments-history-row span {
+  min-width: 0;
+}
+
+.investments-history-row strong,
+.investments-history-row small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.investments-history-row small,
+.investments-history-date {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.investments-history-asset {
+  display: grid;
+  gap: 2px;
+}
+
+.investments-history-row .positive {
+  color: var(--color-success);
+}
+
+.investments-history-row .negative {
+  color: var(--color-danger);
+}
+
+.investments-flow-history-table .investments-history-row {
+  grid-template-columns:
+    minmax(94px, 0.82fr) minmax(180px, 1.4fr) minmax(126px, 0.88fr) minmax(106px, 0.78fr)
+    minmax(130px, 0.92fr);
+}
+
+.investments-flow-history-table .investments-history-row strong,
+.investments-flow-history-table .investments-history-row small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.investments-alert-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-light);
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-bg-subtle));
+}
+
+.investments-alert-card strong,
+.investments-alert-card p {
+  margin: 0;
+}
+
+.investments-alert-card p {
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.investments-alert-card.tone-warning {
+  border-color: color-mix(in srgb, var(--color-warning) 25%, transparent);
+  background: color-mix(in srgb, var(--color-warning-bg) 72%, var(--color-bg-elevated));
+}
+
+.investments-alert-card.tone-danger {
+  border-color: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  background: color-mix(in srgb, var(--color-danger-bg) 72%, var(--color-bg-elevated));
+}
+
+.investments-actions-card h4 {
+  margin: 0 0 10px;
+}
+
+.investments-action-button {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+}
+
+.investments-action-button strong,
+.investments-action-button span {
+  margin: 0;
+}
+
+.investments-action-button span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.investments-form {
+  display: grid;
+  gap: 12px;
+}
+
+.investments-form-guide {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, var(--color-border-light));
+  background: color-mix(in srgb, var(--color-primary-bg) 70%, var(--color-bg-elevated));
+}
+
+.investments-form-guide strong,
+.investments-form-guide span {
+  margin: 0;
+}
+
+.investments-form-guide span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.investments-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.investments-position-quick-grid {
+  grid-template-columns: minmax(220px, 1.2fr) repeat(2, minmax(160px, 0.9fr));
+}
+
+.investments-form-grid-primary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.investments-field,
+.investments-checkbox {
+  display: grid;
+  gap: 6px;
+}
+
+.investments-field span,
+.investments-checkbox span {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.investments-field-wide textarea {
+  resize: vertical;
+}
+
+.investments-checkbox {
+  align-content: end;
+}
+
+.investments-checkbox input {
+  margin: 0;
+}
+
+.investments-advanced-fields {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+}
+
+.investments-advanced-fields summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--color-primary) 20%, var(--color-border-light));
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+  background: color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-bg-subtle));
+}
+
+.investments-advanced-fields summary::-webkit-details-marker {
+  display: none;
+}
+
+.investments-advanced-fields summary span {
+  font-weight: 700;
+}
+
+.investments-advanced-fields summary small {
+  color: var(--color-text-secondary);
+}
+
+.investments-advanced-fields[open] summary {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border-light));
+}
+
+.investments-advanced-fields[open] > .investments-form-grid {
+  margin-top: 12px;
+}
+
+.investments-actions-row,
+.investments-actions-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.investments-list-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.investments-card {
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.investments-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.investments-card-head h4,
+.investments-card-head p,
+.investments-card-note {
+  margin: 0;
+}
+
+.investments-card-head p,
+.investments-card-note,
+.investments-goal-progress p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.investments-card-badges {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.investments-card-note {
+  font-size: 13px;
+}
+
+.investments-goal-progress {
+  display: grid;
+  gap: 8px;
+}
+
+.investments-goal-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.investments-goal-progress-head span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.investments-hero,
+.investments-support-column,
+.investments-overview-grid,
+.investments-main-grid,
+.investments-hero .investments-summary-strip,
+.investments-main-grid .investments-form-grid,
+.investments-main-grid .investments-position-quick-grid,
+.investments-main-grid .investments-form-grid-primary {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.investments-overview-grid .investments-meta-grid,
+.investments-main-grid .investments-form-grid,
+.investments-main-grid .investments-position-quick-grid,
+.investments-main-grid .investments-form-grid-primary,
+.investments-main-grid .investments-card-grid {
+  grid-template-columns: 1fr;
+}
+
+.investments-hero .investments-summary-strip {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+}
+
+.investments-main-grid .investments-form-guide,
+.investments-main-grid .investments-card-head,
+.investments-main-grid .investments-goal-progress-head {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.investments-hero .investments-summary-pill,
+.investments-overview-grid .investments-meta-grid div,
+.investments-main-grid .investments-card,
+.investments-main-grid .investments-card-grid span,
+.investments-main-grid .investments-field,
+.investments-main-grid .investments-checkbox {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.investments-hero .investments-summary-pill strong,
+.investments-hero .investments-summary-pill span,
+.investments-main-grid .investments-card h4,
+.investments-main-grid .investments-card p,
+.investments-main-grid .investments-field span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+  .investments-summary-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .investments-form-grid-primary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .investments-page {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .investments-ai-grid {
+    height: auto;
+    gap: 12px;
+  }
+
+  .investments-ai-panel,
+  .investments-support-column,
+  .investments-watchlist-panel,
+  .investments-hero,
+  .investments-overview-grid,
+  .investments-main-grid {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .investments-flow-hero {
+    flex-direction: column;
+  }
+
+  .investments-flow-summary,
+  .investments-flow-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investments-flow-history-table {
+    overflow-x: auto;
+  }
+
+  .investments-flow-history-table .investments-history-row {
+    min-width: 720px;
+  }
+
+  .investments-ai-panel {
+    position: static;
+    height: calc(100dvh - var(--topbar-height, 56px));
+    min-height: min(620px, calc(100dvh - var(--topbar-height, 56px)));
+    max-height: calc(100dvh - var(--topbar-height, 56px));
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  .investments-ai-thread {
+    min-height: 0;
+    max-height: none;
+    padding-right: 0;
+    scrollbar-width: none;
+  }
+
+  .investments-watchlist-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .investments-support-column {
+    max-height: none;
+    overflow: visible;
+    padding: 0 10px 14px;
+    border-radius: 18px;
+    scrollbar-width: none;
+  }
+
+  .investments-ai-thread::-webkit-scrollbar,
+  .investments-support-column::-webkit-scrollbar {
+    display: none;
+  }
+
+  .investments-ai-grid,
+  .investments-form-grid,
+  .investments-position-quick-grid,
+  .investments-form-grid-primary,
+  .investments-meta-grid,
+  .investments-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investments-page.is-support-open .investments-overview-grid,
+  .investments-page.is-support-open .investments-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investments-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .investments-ai-head-actions,
+  .investments-form-guide,
+  .investments-analysis-card-head,
+  .investments-watch-card-brief {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .investments-watchlist-head,
+  .investments-watch-card-head {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .investments-watch-card-actions {
+    justify-content: flex-end;
+  }
+
+  .investments-watchlist-actions {
+    justify-content: flex-end;
+  }
+
+  .investments-support-summary-card .investments-fold-head {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .investments-watch-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investments-history-table {
+    overflow-x: auto;
+  }
+
+  .investments-history-row {
+    min-width: 720px;
+  }
+}
+
+@media (max-width: 640px) {
+  .investments-summary-strip {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  }
+
+  .investments-card-head,
+  .investments-section-head,
+  .investments-list-head,
+  .investments-goal-progress-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .investments-card-badges {
+    justify-content: flex-start;
+  }
+
+  .investments-ai-thread {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .investments-ai-empty {
+    gap: 6px;
+  }
+
+  .investments-ai-empty img {
+    width: min(62%, 180px);
+    max-height: 160px;
+  }
+
+  .investments-ai-empty p {
+    max-width: 22em;
+    font-size: 12px;
+  }
+
+  .investments-ai-image-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .investments-ai-input-main {
+    padding: 12px 10px 10px;
+    gap: 12px;
+  }
+
+  .investments-ai-input-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .investments-ai-suggestion-row {
+    align-items: flex-start;
+  }
+}
